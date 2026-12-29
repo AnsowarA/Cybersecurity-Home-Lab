@@ -175,6 +175,28 @@ A simplified view of the environment is shown below:
 
 ---
 
+## 📷 The Lab in Action
+
+Screenshots from the actual environment, not staged examples.
+
+**The full Proxmox datacenter** — every VM in the lab (Windows 11, Ubuntu, T-Pot, Wazuh, Kali, Nessus, Metasploit, BlackBird, and the Docker host), plus the NFS storage backed by the Synology NAS:
+
+![Proxmox datacenter overview](screenshots/proxmox-datacenter-overview.jpg)
+
+**The T-Pot honeypot VM**, running and isolated — its management dashboard isn't reachable from the rest of my network, which is deliberate: a honeypot's own admin interface shouldn't be any easier to reach than the services it's exposing as bait.
+
+![T-Pot honeypot VM](screenshots/tpot-proxmox-vm.jpg)
+
+**The Synology NAS desktop** — File Station, Plex, Synology Drive, Security Advisor, and the other packages the lab's storage depends on:
+
+![Synology DSM desktop](screenshots/synology-dsm-desktop.jpg)
+
+**Uptime Kuma watching the whole fleet** — router, switch, printer, Proxmox host, NAS, and every lab VM, with real response times and uptime percentages:
+
+![Uptime Kuma dashboard](screenshots/uptime-kuma-dashboard.jpg)
+
+---
+
 ## 🔧 Why I Built It
 
 One of the main reasons I built this environment was to move beyond simply reading about cybersecurity and IT infrastructure.
