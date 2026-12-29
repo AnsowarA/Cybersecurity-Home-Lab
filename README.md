@@ -1,6 +1,6 @@
 # Cybersecurity & Infrastructure Home Lab
 
-**Proxmox • Windows • Linux • Synology • Raspberry Pi • Networking • Pi-hole • Nginx • Uptime Kuma • T-Pot • Wazuh**
+**Proxmox • Windows • Linux • Synology • Raspberry Pi • Networking • Pi-hole • Nginx • Uptime Kuma • T-Pot • Wazuh • Vaultwarden**
 
 ---
 
@@ -36,6 +36,7 @@ For example:
 * T-Pot provides honeypot telemetry and malicious traffic visibility
 * My routers and Ethernet switch connect the physical lab infrastructure
 * A UPS helps keep critical networking and infrastructure equipment online during brief power interruptions
+* Vaultwarden provides a self-hosted password manager for the lab, reverse-proxied over HTTPS
 
 Building everything myself has given me experience not only deploying services, but also understanding how the different pieces of an IT environment depend on one another.
 
@@ -57,6 +58,7 @@ Building everything myself has given me experience not only deploying services, 
 | Compute             | Raspberry Pi     | Hosts lightweight infrastructure services                                 |
 | Network             | Routers + Switch | Connects physical and virtual lab systems                                 |
 | Power               | UPS              | Provides battery backup for critical lab infrastructure                   |
+| Password Manager    | Vaultwarden      | Self-hosted, Bitwarden-compatible password manager                        |
 
 ---
 
@@ -195,8 +197,36 @@ The home lab also serves as the foundation for several cybersecurity projects, i
 * **Vulnerability Management Lab** – Vulnerability scanning, remediation, rescanning, and validation using Nessus
 * **Active Directory Security Lab** – Windows Server, Active Directory, DHCP, administrative accounts, Group Policy, and PowerShell automation
 * **T-Pot Honeypot** – Collection and analysis of malicious traffic and attack telemetry
+* **Vaultwarden Password Manager** – Self-hosted Bitwarden-compatible password manager, deployed below
 
 Additional infrastructure and security projects will continue to be added as the lab grows.
+
+---
+
+## 🔐 Vaultwarden Password Manager
+
+I deployed [Vaultwarden](https://github.com/dani-garcia/vaultwarden) (an unofficial, lightweight Bitwarden-compatible server) as a Docker container on the lab's Proxmox host, reusing an existing Docker-enabled VM rather than standing up a new one.
+
+Since Vaultwarden's web vault refuses to run without a secure context, I put it behind an Nginx reverse proxy container with a self-signed TLS certificate, on a private Docker network, so the vault is only reachable over HTTPS.
+
+**What's running:**
+
+* `vaultwarden` – the Vaultwarden server itself, with its database persisted to a mounted volume so data survives container restarts
+* `vaultwarden-proxy` – Nginx (alpine), terminating TLS and forwarding to `vaultwarden` over an internal Docker network
+
+```
+CONTAINER ID   IMAGE                       STATUS                    PORTS
+811302bb0fec   nginx:alpine                Up                        0.0.0.0:8443->443/tcp
+0eb1a17ee599   vaultwarden/server:latest   Up (healthy)              0.0.0.0:8080->80/tcp
+```
+
+The VM running these containers, as seen from the Proxmox host:
+
+![Proxmox VM running Vaultwarden](screenshots/vaultwarden-proxmox-vm.jpg)
+
+The vault itself, served over HTTPS at the VM's real address on the lab network:
+
+![Vaultwarden login screen](screenshots/vaultwarden-login.jpg)
 
 ---
 
