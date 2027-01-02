@@ -1,5 +1,15 @@
 # Cybersecurity & Infrastructure Home Lab
 
+**What it is:** A physical home lab with virtual machines, storage and security services.
+
+**Why it matters:** It gives a safe place to practise running and protecting systems.
+
+**Skills:** Proxmox, Linux, Windows, Synology, networking
+
+![Cybersecurity-Home-Lab main screenshot](screenshots/proxmox-datacenter-overview.jpg)
+
+---
+
 **Proxmox • Windows • Linux • Synology • Raspberry Pi • Networking • Pi-hole • Nginx • Uptime Kuma • T-Pot • Wazuh • Vaultwarden**
 
 ---
